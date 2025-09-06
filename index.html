@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mina Awny — Portfolio</title>
+    <meta name="description" content="Portfolio of Mina Awny — BIS student, Full-stack.net">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0c10;
+            --panel: #111318;
+            --text: #e5e7eb;
+            --muted: #a5b4fc;
+            --accent: #6ee7b7;
+            --accent-2: #60a5fa;
+            --border: #1f2937;
+            --chip: #1b1f2a;
+            --shadow: 0 10px 30px rgba(0,0,0,.25);
+        }
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f8fafc;
+                --panel: #ffffff;
+                --text: #0f172a;
+                --muted: #4f46e5;
+                --accent: #10b981;
+                --accent-2: #2563eb;
+                --border: #e2e8f0;
+                --chip: #eef2ff;
+                --shadow: 0 10px 30px rgba(2,6,23,.08);
+            }
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background: radial-gradient(1200px 600px at 80% -20%, rgba(96,165,250,.15), transparent 60%),
+                        radial-gradient(900px 500px at -10% 20%, rgba(16,185,129,.12), transparent 60%),
+                        var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        /* Layout */
+        .container { width: min(1150px, 92%); margin: 0 auto; }
+        header { position: sticky; top: 0; backdrop-filter: saturate(1.2) blur(6px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--border); z-index: 50; }
+        .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+        .brand { font-weight: 800; letter-spacing: .3px; }
+        .brand span { color: var(--accent); }
+        nav a { color: var(--text); text-decoration: none; margin-left: 18px; font-weight: 500; opacity: .85; }
+        nav a:hover { opacity: 1; }
+        /* Hero */
+        .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; padding: 64px 0 40px; }
+        .tag { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--chip); font-size: 14px; }
+        .tag svg { width: 16px; height: 16px; }
+        h1 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.1; margin: 14px 0 16px; }
+        .subtitle { font-size: clamp(16px, 1.4vw, 18px); opacity: .9; }
+        .cta { display: flex; gap: 12px; margin-top: 26px; }
+        .btn { padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); text-decoration: none; color: var(--text); font-weight: 600; box-shadow: var(--shadow); cursor: pointer; }
+        .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: #0b0c10; }
+        .btn.secondary { background: var(--panel); }
+        .portrait { aspect-ratio: 1 / 1; border-radius: 24px; background: linear-gradient(135deg, rgba(16,185,129,.25), rgba(37,99,235,.25)); border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; }
+        .portrait img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; opacity: .85; }
+        /* Sections */
+        section { padding: 42px 0; border-top: 1px solid var(--border); opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        section.visible { opacity: 1; transform: translateY(0); }
+        .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 22px; }
+        .section-head h2 { margin: 0; font-size: 22px; letter-spacing: .4px; text-transform: uppercase; opacity: .9; }
+        .section-head a { text-decoration: none; font-weight: 600; }
+        /* Grids */
+        .grid { display: grid; gap: 16px; }
+        .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+        /* Cards */
+        .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+        .card h3 { margin: 8px 0 8px; font-size: 18px; }
+        .muted { opacity: .8; font-size: 14px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .chip { background: var(--chip); border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; font-size: 13px; }
+        /* Timeline */
+        .timeline { position: relative; padding-left: 20px; }
+        .timeline::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--accent), transparent); }
+        .event { position: relative; margin: 12px 0 18px; }
+        .event::before { content: ""; position: absolute; left: -15px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+        .event .when { font-size: 13px; opacity: .8; }
+        /* Footer */
+        footer { padding: 36px 0 60px; border-top: 1px solid var(--border); }
+        .socials { display: flex; gap: 12px; }
+        .socials a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); opacity: .9; }
+        .socials svg { width: 18px; height: 18px; }
+        /* Responsive */
+        @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+        @media (max-width: 720px) {
+            .grid.cols-3 { grid-template-columns: 1fr; }
+            .grid.cols-2 { grid-template-columns: 1fr; }
+            nav { display: none; }
+            .cta { flex-wrap: wrap; }
+        }
+        /* Contact Form Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 100;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .contact-modal {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            width: 90%;
+            max-width: 500px;
+            transform: translateY(-50px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        .modal-overlay.active .contact-modal {
+            transform: translateY(0);
+        }
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .modal-form input, .modal-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--chip);
+            color: var(--text);
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <!-- Contact Form Modal -->
+    <div class="modal-overlay" id="contactModalOverlay">
+        <div class="contact-modal">
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+            <h3 style="margin-top: 0; font-size: 24px; text-align: center;">Get In Touch</h3>
+            <form id="contactForm" class="modal-form">
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+                <textarea id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn primary" style="width: 100%; margin-top: 10px;">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <header>
+        <div class="container nav">
+            <div class="brand">Mina <span>Awny</span></div>
+            <nav aria-label="Primary">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div>
+                <div class="tag" aria-label="role">
+                    <!-- cloud icon -->
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4c-3.72 0-6.84 2.76-7.35 6.44C2.07 11.23 0 14.12 0 17c0 3.31 2.69 6 6 6h13c3.87 0 7-3.13 7-7 0-3.6-2.82-6.52-6.65-6.96zM13 18v-4h-2v4h-3l4 4 4-4h-3z"/></svg>
+                    <span>DevOps & Full-stack.net</span>
+                </div>
+                <h1 id="typewriter-text"></h1>
+                <p class="subtitle">A Business Information Systems student learning and practicing DevOps tools, cloud systems, automation, and Fullstack.net. I'm looking for a real-world opportunity to support teams with AWS, CI/CD pipelines, and Linux environments.</p>
+                <div class="cta">
+                    <a class="btn primary" href="#experience">View Experience</a>
+                    <a class="btn secondary" href="#" id="openModalBtn">Contact Me</a>
+                    <!-- Replace with your CV link -->
+                    <a class="btn secondary" href="./Mina Awny CV.pdf " download>Download CV</a>
+                </div>
+            </div>
+            <div class="portrait" aria-hidden="true">
+                <img src="profile.jpg" alt="Mina Awny portrait placeholder">
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <div class="section-head">
+                <h2>About</h2>
+            </div>
+            <div class="grid cols-2">
+                <div class="card">
+                    <h3>Who I Am</h3>
+                    <p>I’m Mina Awny, a Business Information Systems student with a strong focus on Full Stack .NET development, DevOps, and cloud computing. I build and deploy applications using .NET technologies while applying automation, CI/CD, and containerization to make systems efficient and reliable. I care about writing clean code, designing scalable solutions, and improving processes to deliver better results.</p>
+                </div>
+                <div class="card">
+                    <h3>What I’m Looking For</h3>
+                    <p>I am seeking a real-world opportunity where I can contribute as a Full Stack .NET developer while supporting teams with AWS, CI/CD pipelines, and Linux environments. I want to apply my development skills in building scalable applications and integrate them with cloud and automation practices, while learning from experienced engineers in a practical setting.</p>
+                    <div class="chips" aria-label="interests">
+                        <span class="chip">DevOps</span>
+                        <span class="chip">AWS & Azure</span>
+                        <span class="chip">CI/CD</span>
+                        <span class="chip">Linux</span>
+                        <span class="chip">Git</span>
+                        <span class="chip">Full-stack.net</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <div class="section-head">
+                <h2>Skills</h2>
+                <a href="#contact">Contact Me</a>
+            </div>
+            <div class="grid cols-3">
+                <div class="card">
+                    <h3>DevOps & Full-stack.net</h3>
+                    <p class="muted">Infrastructure & automation</p>
+                    <div class="chips">
+                        <span class="chip">AWS (EC2, S3, IAM)</span>
+                        <span class="chip">Azure</span>
+                        <span class="chip">Docker</span>
+                        <span class="chip">Kubernetes (basic)</span>
+                        <span class="chip">CI/CD (GitHub Actions, Jenkins)</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Scripting & Tools</h3>
+                    <p class="muted">Automation & efficiency</p>
+                    <div class="chips">
+                        <span class="chip">Python</span>
+                        <span class="chip">Bash</span>
+                        <span class="chip">Git & GitHub</span>
+                        <span class="chip">Terraform</span>
+                        <span class="chip">Ansible</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>General</h3>
+                    <p class="muted">Soft skills & foundations</p>
+                    <div class="chips">
+                        <span class="chip">Linux</span>
+                        <span class="chip">System Monitoring & Security</span>
+                        <span class="chip">Agile Methodologies</span>
+                        <span class="chip">Communication</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience">
+            <div class="section-head">
+                <h2>Experience</h2>
+            </div>
+            <div class="card timeline">
+                <div class="event">
+                    <div class="when">July 2025</div>
+                    <h3>Summer Intern – QNB Bank</h3>
+                    <p>Gained practical experience in a banking environment, contributing to team goals and understanding professional workflows.</p>
+                </div>
+                <div class="event">
+                    <div class="when">June 2025</div>
+                    <h3>DEPI Full Stack.Net track</h3>
+                    <p>Engaged in a comprehensive full-stack training program, gaining hands-on experience with the **ASP.NET Core** framework. Developed a deep understanding of building both server-side logic and front-end components. Key areas of focus included creating **RESTful APIs**, working with **SQL databases** using **Entity Framework**, and implementing modern web practices.</p>
+                </div>
+                <div class="event">
+                    <div class="when">July 2024 & July 2023</div>
+                    <h3>Summer Intern – CIB Bank</h3>
+                    <p>Participated in consecutive summer internships, gaining valuable exposure to the banking sector and a corporate professional setting.</p>
+                </div>
+                <div class="event">
+                    <div class="when">March 2025 – August 2025</div>
+                    <h3>Cyber Security Member – MSP Student Activity</h3>
+                    <p>Engaged in hands-on activities and awareness sessions focused on defensive security, strengthening my knowledge of protecting web applications and infrastructure.</p>
+                </div>
+                <div class="event">
+                    <div class="when">2023</div>
+                    <h3>UI/UX Designer – MSP Student Activity</h3>
+                    <p>Developed skills in user interface and user experience design, focusing on creating intuitive and visually appealing digital products.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Certs -->
+        <section id="education">
+            <div class="section-head">
+                <h2>Education & Certifications</h2>
+            </div>
+            <div class="grid cols-2">
+                <div class="card">
+                    <h3>Helwan University, Cairo, Egypt</h3>
+                    <p class="muted">Bachelor of Business Information Systems (Expected: 2026)</p>
+                    <p>Relevant coursework included: Operating Systems, Databases, Systems Analysis, and other IS/IT fundamentals.</p>
+                </div>
+                <div class="card">
+                    <h3>Training</h3>
+                    <ul>
+                        <li>DEPI Full Stack .NET track</li>
+                        <li>MSP Student Activity Cyber Security</li>
+                        <li>AIBE Ain Shams University (Entrepreneur & Social Media)</li>
+                        <li>Threedos, Helwan University (Marketing)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="section-head">
+                <h2>Contact</h2>
+                <a href="#home">Back to top</a>
+            </div>
+            <div class="card">
+                <p>Want to collaborate or have an opportunity in mind? Reach out and I’ll reply quickly.</p>
+                <div class="socials" aria-label="links">
+                    <a href="mailto:minaawny63@gmail.com" title="Email">
+                        <!-- email icon -->
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-1.4 4.25l-6.3 4.2a1 1 0 0 1-1.1 0l-6.3-4.2A1 1 0 0 1 5 6h14a1 1 0 0 1-.4 2.25z"/></svg>
+                        Email
+                    </a>
+                    <a href="https://www.linkedin.com/in/minaawnysafwat" target="_blank" rel="noopener" title="LinkedIn">
+                        <!-- linkedin icon -->
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V24h-4V8.5zM8.5 8.5h3.8v2.1h.1c.5-1 1.9-2.1 3.9-2.1 4.2 0 5 2.8 5 6.5V24h-4v-6.8c0-1.6 0-3.6-2.2-3.6-2.2 0-2.5 1.7-2.5 3.5V24h-4V8.5z"/></svg>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap: wrap;">
+            <small>© <span id="y"></span> Mina Awny. All rights reserved.</small>
+            <small class="muted">Built with semantic HTML & modern CSS.</small>
+        </div>
+    </footer>
+
+    <script>
+        // Update year
+        document.getElementById('y').textContent = new Date().getFullYear();
+
+        // Typewriter Effect for Hero Headline
+        const typedTextEl = document.getElementById('typewriter-text');
+        const phrases = [
+            "Practicing Full-stack.net, DevOps tools, cloud systems, and automation."
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            if (isDeleting) {
+                typedTextEl.textContent = currentPhrase.substring(0, charIndex--);
+            } else {
+                typedTextEl.textContent = currentPhrase.substring(0, charIndex++);
+            }
+
+            // End of phrase reached
+            if (!isDeleting && charIndex > currentPhrase.length) {
+                isDeleting = true;
+                setTimeout(type, 1500); // Pause before deleting
+            } else if (isDeleting && charIndex < 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(type, 500); // Pause before typing next phrase
+            } else {
+                setTimeout(type, isDeleting ? 50 : 100);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', type);
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Contact Form Modal
+        const openModalBtn = document.getElementById('openModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalOverlay = document.getElementById('contactModalOverlay');
+
+        // Open modal
+        openModalBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modalOverlay.classList.add('active');
+        });
+
+        // Close modal when close button is clicked
+        closeModalBtn.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+        });
+
+        // Close modal when clicking outside of it
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+            }
+        });
+
+        // Handle form submission (without a backend)
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Your message has been sent!');
+            contactForm.reset();
+            modalOverlay.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
